@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宁夏地质灾害 AI 智能指挥中心</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <link rel="stylesheet" href="JoystickMonitoring_and_Visualization_CommandSystem.css">
+</head>
+<body>
+
+    <header>
+        <h1>宁夏地质灾害遥感监测指挥系统</h1>
+    </header>
+
+    <main>
+        <div class="side-panel">
+            <div class="glass-card">
+                <div class="card-header">📍 监测站信息 <span id="tag-id" style="font-weight:normal; opacity:0.6;">NX-772</span></div>
+                <h2 id="city-name" style="margin: 5px 0 15px; font-size: 22px;">请点击地图选择</h2>
+                <div class="data-grid">
+                    <div class="data-item"><div class="label">24h降雨量</div><div class="value" id="d-rain">--</div></div>
+                    <div class="data-item"><div class="label">地形坡度</div><div class="value" id="d-slope">--</div></div>
+                    <div class="data-item"><div class="label">植被指数</div><div class="value" id="d-ndvi">--</div></div>
+                    <div class="data-item"><div class="label">地表温度</div><div class="value" id="d-lst">--</div></div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">📈 灾害关联性分析</div>
+                <div class="data-item" style="margin-bottom:10px;">
+                    <div class="label">土壤饱和度</div>
+                    <div style="height:4px; background:#333; margin-top:8px; border-radius:2px;">
+                        <div id="bar-soil" style="width:0%; height:100%; background:var(--primary-glow); transition:1s;"></div>
+                    </div>
+                </div>
+                <div class="data-grid">
+                    <div class="data-item"><div class="label">岩土性质</div><div class="value" id="d-soil">--</div></div>
+                    <div class="data-item"><div class="label">历史频次</div><div class="value" id="d-hist">--</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-wrapper">
+            <div id="map-container"></div>
+        </div>
+
+        <div class="side-panel">
+            <div class="glass-card">
+                <div class="card-header">🤖 智能风险评估</div>
+                <div class="risk-box">
+                    <div class="risk-value" id="risk-num">--<span style="font-size:18px;">%</span></div>
+                    <div class="risk-label">滑坡发生综合概率 (ML Output)</div>
+                </div>
+                <div style="height:6px; background:#222; border-radius:3px; overflow:hidden;">
+                    <div id="risk-bar" style="width:0%; height:100%; background:var(--success); transition:1s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                </div>
+            </div>
+
+            <div class="glass-card" style="flex:1;">
+                <div class="card-header">✨ AI 专家深度研判报告</div>
+                <div class="ai-text-area">
+                    <div class="ai-section-title">● 动力机制分析</div>
+                    <div id="ai-mech" style="opacity:0.8;">请选择区域以启动神经网络分析...</div>
+                    <div class="ai-section-title" style="color:var(--primary-glow)">● 针对性防御对策</div>
+                    <div id="ai-advice" style="opacity:0.8;">等待数据输入...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="JoystickMonitoring_and_Visualization_CommandSystem.js"></script>
+</body>
+</html>
